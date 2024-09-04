@@ -52,10 +52,14 @@ The `models` folder should be kept empty on GitHub. Later, our parameters will b
 
 ## Guiding Principles
 
-# Terminal
+# Topics
 
-# C++
+## Terminal
 
-# OpenCV
+## Git
 
-# ROS
+## C++
+
+## OpenCV
+
+## ROS
