@@ -32,13 +32,23 @@ In general, our current goals are:
 
 ## Frameworks
 
-The primary framework we use in software is ROS, or Robot Operating System. This guide will go more in-depth about how it works soon, but for the moment, ROS can be understood as a framework to run various modules at the same time and organize their communication with each other.
+The primary framework we use in software is ROS or Robot Operating System. This guide will explain how it works more in-depth soon, but for the moment, ROS can be understood as a framework for running various modules simultaneously and organizing their communication with each other.
 
-In our repository, we write ROS packages in C++ as well, so this onboarding will also cover C++.
+In our repository, we also write ROS packages in C++, so this onboarding will cover C++.
 
-Lastly, we will move toward using OpenCV in our repository as well. OpenCV is a library that supports a large variety of common image processing and computer vision functions, that we should look to use, as it will likely be more efficient and more standard than what already exists.
+Lastly, we will move toward using OpenCV in our repository as well. OpenCV is a library that supports a wide variety of common image processing and computer vision functions. We should look to use it, as it will likely be more efficient and standard than what already exists.
 
 ## Repository Format
+
+All of our ROS code is contained within the `src` folder. Subfolders within this generally represent ROS packages. There are cases where there can be nested folders and where the top-level folder is not a package. You will be able to tell if a folder is a ROS package based on whether it has a `package.xml` file. Generally, packages also have a `src` directory that holds the source code for that package as well. The later ROS tutorial will cover this in further detail.
+
+The `docker` folder holds the file that generates the Docker container and some scripts that run inside of it. In most cases, this should not be modified, and any changes will likely require all members to rebuild their Docker containers.
+
+The `scripts` folder holds a set of executable scripts that run a series of common tasks, including launching the Docker container and running the Realsense camera.
+
+The `launch` folder holds the configuration for ROS launch setups.
+
+The `models` folder should be kept empty on GitHub. Later, our parameters will be placed here so we can run our models.
 
 ## Guiding Principles
 
