@@ -54,9 +54,15 @@ The `models` folder should be kept empty on GitHub. Later, our parameters will b
 
 # Topics
 
-## Terminal
+## Terminal/Linux
+
+If you haven't already, you should try to become familiar with Linux/Unix systems, specifically the terminal.
+
+If you are unfamiliar with Linux, try checking out our [VexU team's Linux onboarding](https://ghost-vexu.notion.site/Linux-Tutorials-b02c774b0fd54e0bbeff4e763c8eab40). Not all of it is applicable, but it will be useful.
 
 ## Git
+
+Similarly, if you are unfamiliar with Git, checkout out the [VexU team's Git onboarding](https://ghost-vexu.notion.site/Git-Tutorials-1e822305acb840d78ae15ff241ce87b8).
 
 ## C++
 
