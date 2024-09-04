@@ -32,6 +32,12 @@ In general, our current goals are:
 
 ## Frameworks
 
+The primary framework we use in software is ROS, or Robot Operating System. This guide will go more in-depth about how it works soon, but for the moment, ROS can be understood as a framework to run various modules at the same time and organize their communication with each other.
+
+In our repository, we write ROS packages in C++ as well, so this onboarding will also cover C++.
+
+Lastly, we will move toward using OpenCV in our repository as well. OpenCV is a library that supports a large variety of common image processing and computer vision functions, that we should look to use, as it will likely be more efficient and more standard than what already exists.
+
 ## Repository Format
 
 ## Guiding Principles
