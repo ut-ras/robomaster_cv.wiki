@@ -64,7 +64,7 @@ If you are unfamiliar with Linux, try checking out our [VexU team's Linux onboar
 
 ## Git
 
-Similarly, if you are unfamiliar with Git, check out the [VexU team's Git onboarding](https://ghost-vexu.notion.site/Git-Tutorials-1e822305acb840d78ae15ff241ce87b8).
+Similarly, if you are unfamiliar with Git, check out the [VexU team's Git onboarding](https://ghost-vexu.notion.site/Git-Tutorials-1e822305acb840d78ae15ff241ce87b8). Additionally, try [Learn Git Branching](https://learngitbranching.js.org/).
 
 ## C++
 
@@ -74,6 +74,31 @@ You can write and test some code using [Programiz](https://www.programiz.com/cpp
 
 ## ROS
 
+This section will be split into general ROS knowledge and the start of the tutorial section.
+
+For the sake of keeping this concise and not bloated, this wiki quotes a lot of information from the ROS2 Humble Wiki.
+
+> Over the next few tutorials, you will learn about a series of core ROS 2 concepts that make up what is referred to as the “ROS (2) graph”.
+>
+> The ROS graph is a network of ROS 2 elements processing data together at the same time. It encompasses all executables and the connections between them if you were to map them all out and visualize them.
+
+One of the ways that ROS organizes information is through executables called Nodes. Nodes are essentially C++ programs that run asynchronously, or at the same time.
+
+> Each node in ROS should be responsible for a single, modular purpose, e.g. controlling the wheel motors or publishing the sensor data from a laser range-finder. Each node can send and receive data from other nodes via topics, services, actions, or parameters.
+> A full robotic system is comprised of many nodes working in concert. In ROS 2, a single executable (C++ program, Python program, etc.) can contain one or more nodes.
+> ![Node Diagram](https://docs.ros.org/en/humble/_images/Nodes-TopicandService.gif)
+
+To make this a complete system, however, every node needs to be able to communicate with other nodes. Otherwise, it would be fairly pointless if we had a node that could control our wheels, but no way to tell them when to move.
+
+ROS uses topics and services in order to do this.
+
+> ROS 2 breaks complex systems down into many modular nodes. Topics are a vital element of the ROS graph that act as a bus for nodes to exchange messages.
+> ![Single receiver topic diagram](https://docs.ros.org/en/humble/_images/Topic-SinglePublisherandSingleSubscriber.gif)
+> 
+> A node may publish data to any number of topics and simultaneously have subscriptions to any number of topics.
+> ![Multi receiver topic diagram](https://docs.ros.org/en/humble/_images/Topic-MultiplePublisherandMultipleSubscriber.gif)
+>
+> Topics are one of the main ways in which data is moved between nodes and therefore between different parts of the system.
 
 
 ## OpenCV
