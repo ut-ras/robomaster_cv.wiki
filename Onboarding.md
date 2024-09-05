@@ -12,9 +12,11 @@ To provide an overview of our task, this guide will first introduce the premise 
 
 Robomaster at heart plays like a combination of an FPS shooter and League of Legends. Each team gets a set of robots, which they control through a GUI on a computer using WASD and a mouse. Each robot has an amount of health, ammo, and, depending on the game format, potentially a level-up system or respawn system. Operators can drive and control these robots to shoot at opponents' armor plates. Shooting armor plates is the primary way to deal damage to other robots and is a key factor in the game.
 
-There are two primary formats in RMUL (our competition). There is a 1v1 format, where two standard robots battle to death, and a more complicated 3v3 format. The 1v1 format is straightforward: two standard robots on a playing field with some terrain shoot at each other until one runs out of health. 
+There are two primary formats in RMUL (our competition): a 1v1 format, where two standard robots battle to death, and a more complicated 3v3 format. The 1v1 format is straightforward: two standard robots on a playing field with some terrain shoot at each other until one runs out of health. 
 
-The 3v3 format is more like League of Legends. There are three bots on the field: the standard, the hero, and the sentry robots. There is also a home base with a set amount of health that, when destroyed, ends the match. The standard and the hero are human-controllable, while the sentry is fully autonomous. The standard is meant to be designed for dueling, shooting smaller projectiles that deal less damage. In contrast, the hero is designed to be a heavy hitter, intended primarily to deal extra damage to the opposing home base. Finally, the fully autonomous sentry is usually used to defend the home base against opposing robots. These robots must maneuver and kill the opponent's robots to reach the opponent's home base to win the game.
+The 3v3 format is more like League of Legends. There are three bots on the field: the standard, the hero, and the sentry robots. There is also a home base with a set amount of health that, when destroyed, ends the match. The standard and the hero are human-controllable, while the sentry is fully autonomous. The standard is meant to be designed for dueling, shooting smaller projectiles that deal less damage.
+
+In contrast, the hero is designed to be a heavy hitter, intended primarily to deal extra damage to the opposing home base. Finally, the fully autonomous sentry is usually used to defend the home base against opposing robots. These robots must maneuver and kill the opponent's robots to reach the opponent's home base to win the game.
 
 [Videos in drive](https://drive.google.com/drive/folders/16SahyUM0eKlh3Aw-9YJ7O1C8-M2Ie7DB?usp=drive_link)
 
@@ -52,20 +54,29 @@ The `models` folder should be kept empty on GitHub. Later, our parameters will b
 
 ## Guiding Principles
 
-# Topics
+# Framework Onboarding
 
 ## Terminal/Linux
 
-If you haven't already, you should try to become familiar with Linux/Unix systems, specifically the terminal.
+If you haven't already, you should become familiar with Linux/Unix systems, specifically the terminal.
 
 If you are unfamiliar with Linux, try checking out our [VexU team's Linux onboarding](https://ghost-vexu.notion.site/Linux-Tutorials-b02c774b0fd54e0bbeff4e763c8eab40). Not all of it is applicable, but it will be useful.
 
 ## Git
 
-Similarly, if you are unfamiliar with Git, checkout out the [VexU team's Git onboarding](https://ghost-vexu.notion.site/Git-Tutorials-1e822305acb840d78ae15ff241ce87b8).
+Similarly, if you are unfamiliar with Git, check out the [VexU team's Git onboarding](https://ghost-vexu.notion.site/Git-Tutorials-1e822305acb840d78ae15ff241ce87b8).
 
 ## C++
 
-## OpenCV
+For general C++ knowledge, check out [this guide](https://www.learncpp.com/), specifically sections 0.1-0.8, 1.1-1.x, 2.1-2.x, 3.1-3.5, 4.1-4.x.
+
+You can write and test some code using [Programiz](https://www.programiz.com/cpp-programming/online-compiler/) or [Godbolt](https://godbolt.org/).
 
 ## ROS
+
+
+
+## OpenCV
+
+
+
