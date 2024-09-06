@@ -106,6 +106,8 @@ With this knowledge, let's start writing some code of our own.
 
 First, make sure that this repo is cloned. Make your own branch from this repository called `yourname/onboarding` and check it out. When you are finished with the code, you will push this branch up and create a pull request to `main` to show your work.
 
+You should make sure that you are committing and pushing your changes to your branch at regular intervals!
+
 Starting from the root directory, first enter the `src` directory (`cd src`). In here, we're going to create your first package and node.
 
 ```
@@ -132,6 +134,8 @@ ros2 run yourname_package yourname_node
 ```
 
 Congrats! You should see something along the lines of `hello world yourname_package package`. What you've just done is run your first ROS node, and receive an output from it. However, you may have noticed that this ROS node terminated immediately after printing, and it is not running infinitely. Let's change that.
+
+(commit & push here if you haven't already)
 
 ### Spinning Node
 
@@ -200,6 +204,8 @@ int main(int argc, char ** argv)
 </details>
 
 Great! Try building and running your node after you've made these changes. You should see the same text print out, but the node shouldn't terminate and should still keep spinning. When you want it to stop, press `ctrl + c` to terminate it.
+
+(commit & push here if you haven't already)
 
 ### Listening to a Topic
 
@@ -373,6 +379,8 @@ ament_package()
 
 When you finish, remember to build and run. You should see text output every second showing that you are successfully subscribed. Congrats!
 
+(commit & push here if you haven't already)
+
 ## OpenCV
 
 The OpenCV section is going to be more open-ended than the previous onboarding, to give you a bit more of a chance to explore. It will also take more time. 
@@ -527,6 +535,8 @@ endif()
 ament_package()
 ```
 </details>
+
+When you finish with this, clean up your code, commit it, and push it to the GitHub. Then, go to the GitHub and make a pull request from your branch into `main`. In this pull request, you should describe what you changed, how you tested it, and some examples of your testing (in this case, the images outputted). When you're ready, finish the pull request and send it to the software lead.
 
 If you've made it this far, congrats on completing the onboarding! Come talk to the software lead when done so they can distribute tasks.
 
