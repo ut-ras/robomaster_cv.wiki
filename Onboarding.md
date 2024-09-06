@@ -100,6 +100,36 @@ ROS uses topics and services in order to do this.
 >
 > Topics are one of the main ways in which data is moved between nodes and therefore between different parts of the system.
 
+With this knowledge, let's start writing some code of our own.
+
+First, make sure that this repo is cloned. Make your own branch from this repository called `yourname/onboarding` and check it out. When you are finished with the code, you will push this branch up and create a pull request to `main` to show your work.
+
+Starting from the root directory, first enter the `src` directory (`cd src`). In here, we're going to create your first package and node.
+
+```
+ros2 pkg create --build-type ament_cmake --node-name yourname_node yourname_package
+```
+
+You will see a new folder with the name `yourname_package` appear in the `src` directory. Open this folder in your IDE and take a look around. Take a few minutes to poke around the different files you see and answer the following questions briefly:
+
+1. What do you think will happen if you run this node?
+2. What file do you think controls the compilation of this node?
+3. In the file of question #2, which line tells the compiler to compile the `.cpp` file in the `src` folder?
+4. Does this package have any dependencies? If so, what? Guess how you could add new dependencies as well, although this may be harder.
+
+Feel free to look at other packages to help answer these questions in your head as well. (Check out `preprocessing` or `uart`)
+
+To give some answers to this, try running this node by building it and then running it
+
+Make sure to go to the root directory first: `cd /robomaster_cv`
+
+```
+build yourname_package
+sl
+ros2 run yourname_package yourname_node
+```
+
+Congrats! You should see something along the lines of `hello world yourname_package package`. What you've just done is run your first ROS node, and received an output from it. However, you may have noticed that this ROS node terminated immediately after printing, and it is not running infinitely. We will address this later.
 
 ## OpenCV
 
