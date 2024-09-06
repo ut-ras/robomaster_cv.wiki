@@ -371,9 +371,162 @@ ament_package()
 ```
 </details>
 
-When you finish, remember to build and run. You should see text output every second showing that you are successfully subscribed.
+When you finish, remember to build and run. You should see text output every second showing that you are successfully subscribed. Congrats!
 
 ## OpenCV
 
+The OpenCV section is going to be more open-ended than the previous onboarding, to give you a bit more of a chance to explore. It will also take more time. 
 
+Your goal for the final step of onboarding is to familiarize yourself with OpenCV, and use OpenCV to take in the input image from image publisher, convert it to an OpenCV Mat, and then do some form of image processing on it, before writing both the new image and the original image to files. 
+
+Tasks:
+- Convert the input ROS image to an OpenCV Mat (OpenCV's image equivalent)
+- Perform some sort of processing on the image (i.e. grayscale, canny edge detection, blurring, circle detection, etc. you choose)
+- Write the OpenCV original image and the processed image into two separate files
+
+For the first step, check out [this tutorial](http://wiki.ros.org/cv_bridge/Tutorials/UsingCvBridgeToConvertBetweenROSImagesAndOpenCVImages) on using `cv_bridge` to convert from a ROS image to a OpenCV Mat.
+
+Then, reference the [OpenCV Tutorial/Docs](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) for what sort of image processing you want to do.
+
+Lastly, use that same tutorial to look at the `imwrite` function to write your mats to files.
+
+<details><summary>My code (read if you're stuck or finished)</summary>
+
+My code implements Canny edge detection for the image processing step.
+
+Results:
+![original](https://github.com/user-attachments/assets/9da20958-f005-4fe7-828d-7639dc93d10a)
+![edges](https://github.com/user-attachments/assets/ef22364c-4695-42b6-b036-857660167b2e)
+
+`arthur_node.cpp`
+```cpp
+#include <cstdio>
+#include <rclcpp/rclcpp.hpp>
+#include <sensor_msgs/msg/image.hpp>
+#include <cv_bridge/cv_bridge.h>
+#include <opencv2/imgproc/imgproc.hpp>
+#include <opencv2/imgcodecs.hpp>
+using std::placeholders::_1;
+
+class ArthurNode : public rclcpp::Node {
+public:
+  ArthurNode() : Node("ArthurNode") {
+    printf("hello world arthur_package package\n");
+    subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
+    "image_raw", 10, std::bind(&ArthurNode::topic_callback, this, _1));
+    
+  }
+
+  private:
+    void topic_callback(const sensor_msgs::msg::Image & msg) const
+    {
+      cv_bridge::CvImagePtr cv_ptr;
+      try
+      {
+        cv_ptr = cv_bridge::toCvCopy(msg, sensor_msgs::image_encodings::BGR8);
+      }
+      catch (cv_bridge::Exception& e)
+      {
+        RCLCPP_ERROR(get_logger(), "cv_bridge exception: %s", e.what());
+        return;
+      }
+
+      cv::Mat mat;
+
+      cv::Canny(cv_ptr->image, mat, 80, 80 * 3, 3);
+
+      cv::imwrite("original.jpg", cv_ptr->image);
+      cv::imwrite("edges.jpg", mat);
+    }
+
+    rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr subscription_;
+};
+
+int main(int argc, char ** argv)
+{
+  (void) argc;
+  (void) argv;
+
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<ArthurNode>());
+  rclcpp::shutdown();
+
+  return 0;
+}
+```
+
+`package.xml`
+```
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>arthur_package</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="admin@todo.todo">admin</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+```
+
+`CMakeLists.txt`
+```
+cmake_minimum_required(VERSION 3.8)
+project(arthur_package)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# find dependencies
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(cv_bridge REQUIRED)
+# uncomment the following section in order to fill in
+# further dependencies manually.
+# find_package(<dependency> REQUIRED)
+
+add_executable(arthur_node src/arthur_node.cpp)
+ament_target_dependencies(arthur_node rclcpp sensor_msgs cv_bridge)
+target_include_directories(arthur_node PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+target_compile_features(arthur_node PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+
+
+install(TARGETS arthur_node
+  DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  # the following line skips the linter which checks for copyrights
+  # comment the line when a copyright and license is added to all source files
+  set(ament_cmake_copyright_FOUND TRUE)
+  # the following line skips cpplint (only works in a git repo)
+  # comment the line when this package is in a git repo and when
+  # a copyright and license is added to all source files
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_package()
+```
+</details>
+
+If you've made it this far, congrats on completing the onboarding! Come talk to the software lead when done so they can distribute tasks.
 
