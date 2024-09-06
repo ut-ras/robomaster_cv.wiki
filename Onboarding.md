@@ -102,6 +102,8 @@ ROS uses topics and services in order to do this.
 
 With this knowledge, let's start writing some code of our own.
 
+### First Node
+
 First, make sure that this repo is cloned. Make your own branch from this repository called `yourname/onboarding` and check it out. When you are finished with the code, you will push this branch up and create a pull request to `main` to show your work.
 
 Starting from the root directory, first enter the `src` directory (`cd src`). In here, we're going to create your first package and node.
@@ -130,6 +132,8 @@ ros2 run yourname_package yourname_node
 ```
 
 Congrats! You should see something along the lines of `hello world yourname_package package`. What you've just done is run your first ROS node, and receive an output from it. However, you may have noticed that this ROS node terminated immediately after printing, and it is not running infinitely. Let's change that.
+
+### Spinning Node
 
 Take a quick look at the `preprocessing` node. You'll see two main things are different. There is a class, in this case, called `PreprocessingNode` that extends `rclcpp::Node`, and in `main`, it creates an instance of this class and calls `rclcpp::spin()` on it. 
 
@@ -197,7 +201,9 @@ int main(int argc, char ** argv)
 
 Great! Try building and running your node after you've made these changes. You should see the same text print out, but the node shouldn't terminate and should still keep spinning. When you want it to stop, press `ctrl + c` to terminate it.
 
-Now that you have a basic framework for a node set up, let's try to get your node set up to listen to a topic. You will need two terminals for this step, so open up two instances of Git Bash or Terminal, and make sure that they are both inside the Docker container (run `run_dev.sh` on both terminals).
+### Listening to a Topic
+
+Now that you have a basic framework for a node setup, let's try to get your node set up to listen to a topic. You will need two terminals for this step, so open up two instances of Git Bash or Terminal, and make sure that they are both inside the Docker container (run `run_dev.sh` on both terminals).
 
 First, download a random image that ends in `.jpg`, `.jpeg`, or `.png`. Rename this to `image.<your extension>` in the root directory. What we're going to do is run a node that will publish this image to a topic once every second so that your node can pick up that image and read it.
 
@@ -235,6 +241,64 @@ ros2 topic hz /image_raw
 ```
 
 This command will calculate the frequency at which the topic is published to. You should see that the average rate for this topic comes out to nearly one, which makes sense as we previously specified the `publish_rate` to be `1.0`.
+
+Now, let's try to subscribe to this topic on your own. Read the code used in the [ROS Documentation](https://industrial-training-dev.readthedocs.io/en/latest/_source/session1/ros2/4-Topics-and-Messages.html#create-a-subscriber-node) for the subscriber node and try to implement something similar for your node, and print the height and width of the image.
+
+(It will be helpful to run `ros2 interface show sensor_msgs/msg/Image` to learn more about the image type).
+
+<details><summary>Tips</summary>
+
+Notice that the `MinimalSubscriber` subscribes to the topic `topic`. What topic should we subscribe to instead?
+
+You will need to use a different message type for this. In their `MinimalSubscriber`, they use `std_msgs::msg::String`, but as we're using an image, if you recall the type we had earlier, we need to use `sensor_msgs::msg::Image`.
+
+Note that `Image` comes from `sensor_msgs` and not `std_msgs`. We need to import and depend on `sensor_msgs` and be careful with our imports. Scroll up if you need to.
+
+To do the above, you will need to modify all cases where it is `std_msgs msg string` to `sensor_msgs msg image`, including the import statement.
+
+You can no longer print out `msg.data.c_str()`, as the type of message is not a string. Instead, try `msg.height` and `msg.width`. 
+
+If you are not familiar with `printf` syntax, you should Google it.
+</details>
+
+
+<details><summary>Example Code (when finished)</summary>
+
+```cpp
+#include <cstdio>
+#include <rclcpp/rclcpp.hpp>
+#include <sensor_msgs/msg/image.hpp>
+using std::placeholders::_1;
+
+class ArthurNode : public rclcpp::Node {
+public:
+  ArthurNode() : Node("ArthurNode") {
+    printf("hello world arthur_package package\n");
+    subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
+    "image_raw", 10, std::bind(&ArthurNode::topic_callback, this, _1));
+  }
+
+  private:
+    void topic_callback(const sensor_msgs::msg::Image & msg) const
+    {
+      RCLCPP_INFO(this->get_logger(), "I heard: '%d %d'", msg.width, msg.height);
+    }
+    rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr subscription_;
+};
+
+int main(int argc, char ** argv)
+{
+  (void) argc;
+  (void) argv;
+
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<ArthurNode>());
+  rclcpp::shutdown();
+
+  return 0;
+}
+```
+</details>
 
 ## OpenCV
 
