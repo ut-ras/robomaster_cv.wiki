@@ -175,10 +175,11 @@ At the bottom of your imports, add:
 #include <rclcpp/rclcpp.hpp>
 
 class ArthurNode : public rclcpp::Node {
+public:
   ArthurNode() : Node("ArthurNode") {
     printf("hello world arthur_package package\n");
   }
-}
+};
 
 int main(int argc, char ** argv)
 {
@@ -193,6 +194,47 @@ int main(int argc, char ** argv)
 }
 ```
 </details>
+
+Great! Try building and running your node after you've made these changes. You should see the same text print out, but the node shouldn't terminate and should still keep spinning. When you want it to stop, press `ctrl + c` to terminate it.
+
+Now that you have a basic framework for a node set up, let's try to get your node set up to listen to a topic. You will need two terminals for this step, so open up two instances of Git Bash or Terminal, and make sure that they are both inside the Docker container (run `run_dev.sh` on both terminals).
+
+First, download a random image that ends in `.jpg`, `.jpeg`, or `.png`. Rename this to `image.<your extension>` in the root directory. What we're going to do is run a node that will publish this image to a topic once every second so that your node can pick up that image and read it.
+
+To run this node, run the following command:
+```
+ros2 run image_publisher image_publisher_node /robomaster_cv/image.<your extension> --ros-args -p publish_rate:=1.0
+```
+
+Breaking this command down again, we're running the `image_publisher_node` executable from the `image_publisher` package, with an argument which is the path to the image we're publishing, and a parameter `publish_rate` which we set to the double `1.0`.
+
+To answer the question of what this node is doing, let's take a look at some `ros2` commands. First, open your other terminal and run:
+```
+ros2 node list
+```
+
+This will give us a list of the running nodes. You should see `/ImagePublisher`, which is the node we just started.
+
+Also run:
+```
+ros2 topic list -t
+```
+
+This will give us a list of all active topics, and `-t` means that we also want to see their types. You'll see a list of topics, of which the most important one to us is `/image_raw`. Notice that this topic has type `sensor_msgs/msg/Image`. This tells us what format the message will be in, and will be important when we write our node to process this.
+
+Also run:
+```
+ros2 topic echo /image_raw
+```
+
+This command will print out whatever data is passing over that topic. Take a look at the output, and when you're done, exit again with `ctrl + c`.
+
+Lastly, run:
+```
+ros2 topic hz /image_raw
+```
+
+This command will calculate the frequency at which the topic is published to. You should see that the average rate for this topic comes out to nearly one, which makes sense as we previously specified the `publish_rate` to be `1.0`.
 
 ## OpenCV
 
