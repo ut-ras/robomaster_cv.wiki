@@ -264,6 +264,7 @@ If you are not familiar with `printf` syntax, you should Google it.
 
 <details><summary>Example Code (when finished)</summary>
 
+`yourname_node.cpp`
 ```cpp
 #include <cstdio>
 #include <rclcpp/rclcpp.hpp>
@@ -298,7 +299,79 @@ int main(int argc, char ** argv)
   return 0;
 }
 ```
+
+`package.xml`
+```
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>arthur_package</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="admin@todo.todo">admin</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+```
+
+`CMakeLists.txt`
+```
+cmake_minimum_required(VERSION 3.8)
+project(arthur_package)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# find dependencies
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+# uncomment the following section in order to fill in
+# further dependencies manually.
+# find_package(<dependency> REQUIRED)
+
+add_executable(arthur_node src/arthur_node.cpp)
+ament_target_dependencies(arthur_node rclcpp sensor_msgs)
+target_include_directories(arthur_node PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
+target_compile_features(arthur_node PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+
+
+install(TARGETS arthur_node
+  DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  # the following line skips the linter which checks for copyrights
+  # comment the line when a copyright and license is added to all source files
+  set(ament_cmake_copyright_FOUND TRUE)
+  # the following line skips cpplint (only works in a git repo)
+  # comment the line when this package is in a git repo and when
+  # a copyright and license is added to all source files
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_package()
+```
 </details>
+
+When you finish, remember to build and run. You should see text output every second showing that you are successfully subscribed.
 
 ## OpenCV
 
