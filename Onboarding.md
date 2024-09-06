@@ -129,7 +129,65 @@ sl
 ros2 run yourname_package yourname_node
 ```
 
-Congrats! You should see something along the lines of `hello world yourname_package package`. What you've just done is run your first ROS node, and received an output from it. However, you may have noticed that this ROS node terminated immediately after printing, and it is not running infinitely. We will address this later.
+Congrats! You should see something along the lines of `hello world yourname_package package`. What you've just done is run your first ROS node, and receive an output from it. However, you may have noticed that this ROS node terminated immediately after printing, and it is not running infinitely. Let's change that.
+
+Take a quick look at the `preprocessing` node. You'll see two main things are different. There is a class, in this case, called `PreprocessingNode` that extends `rclcpp::Node`, and in `main`, it creates an instance of this class and calls `rclcpp::spin()` on it. 
+
+Try to recreate this in your node. Move the print statement into the constructor of your node, and keep the rest of the node empty. You will need to add a dependency for `rclcpp`, which is described below.
+
+<details>
+<summary>Adding dependencies</summary>
+
+In `package.xml`
+
+Add a new line after the `ament_cmake` buildtool dependency and paste the following dependencies corresponding to your node’s include statements:
+```
+<depend>rclcpp</depend>
+<depend>std_msgs</depend>
+```
+
+In `CMakeLists.txt`
+
+Below the existing dependency `find_package(ament_cmake REQUIRED)`, add the lines:
+```
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+```
+
+In `yourname_node.cpp`
+
+At the bottom of your imports, add:
+```
+#include <rclcpp/rclcpp.hpp>
+```
+</details>
+
+<details>
+<summary>Example Code (when finished)</summary>
+
+```cpp
+#include <cstdio>
+#include <rclcpp/rclcpp.hpp>
+
+class ArthurNode : public rclcpp::Node {
+  ArthurNode() : Node("ArthurNode") {
+    printf("hello world arthur_package package\n");
+  }
+}
+
+int main(int argc, char ** argv)
+{
+  (void) argc;
+  (void) argv;
+
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<ArthurNode>());
+  rclcpp::shutdown();
+
+  return 0;
+}
+```
+</details>
 
 ## OpenCV
 
