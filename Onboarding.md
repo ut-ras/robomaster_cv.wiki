@@ -154,6 +154,11 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 ```
 
+After, add the dependencies to your target after `add_executable(yourname_node src/yourname_node.cpp)`
+```
+ament_target_dependencies(yourname_node rclcpp std_msgs)
+```
+
 In `yourname_node.cpp`
 
 At the bottom of your imports, add:
