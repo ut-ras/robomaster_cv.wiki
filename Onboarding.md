@@ -536,7 +536,7 @@ ament_package()
 ```
 </details>
 
-When you finish with this, clean up your code, commit it, and push it to the GitHub. Then, go to the GitHub and make a pull request from your branch into `main`. In this pull request, you should describe what you changed, how you tested it, and some examples of your testing (in this case, the images outputted). When you're ready, finish the pull request and send it to the software lead.
+When you finish with this, clean up your code, commit it, and push it to the GitHub. **Do not commit or push your images. These tend to be large and make the repo expensive to clone.** Then, go to the GitHub and make a pull request from your branch into `main`. In this pull request, you should describe what you changed, how you tested it, and some examples of your testing (in this case, the images outputted). When you're ready, finish the pull request and send it to the software lead.
 
 If you've made it this far, congrats on completing the onboarding! Come talk to the software lead when done so they can distribute tasks.
 
