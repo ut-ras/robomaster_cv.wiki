@@ -209,7 +209,7 @@ Great! Try building and running your node after you've made these changes. You s
 
 ### Listening to a Topic
 
-Now that you have a basic framework for a node setup, let's try to get your node set up to listen to a topic. You will need two terminals for this step, so open up two instances of Git Bash or Terminal, and make sure that they are both inside the Docker container (run `run_dev.sh` on both terminals).
+Now that you have a basic framework for a node setup, let's try to get your node set up to listen to a topic. You will need two terminals for this step, so open up two instances that are connected to the development environment (If you are using the VSC setup, you simply need to open two terminals in VSC. If not, you will need to open two terminal windows and run the legacy `run_dev.sh` script in each.)
 
 First, download a random image that ends in `.jpg`, `.jpeg`, or `.png`. Rename this to `image.<your extension>` in the root directory. What we're going to do is run a node that will publish this image to a topic once every second so that your node can pick up that image and read it.
 
